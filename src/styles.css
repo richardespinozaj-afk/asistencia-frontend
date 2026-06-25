@@ -1,1 +1,70 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================================
+   ESTILOS GLOBALES (compartidos por toda la app)
+   Solo va aquí lo que usan VARIOS componentes: reset, tipografía,
+   badges, tablas, botones, formularios y alertas.
+   Lo propio de cada pantalla está en su .css de componente.
+   ============================================================ */
+
+/* ── Reset y base ── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f4ff; color: #1e293b; }
+a { text-decoration: none; color: inherit; }
+
+/* ── Sección header (encabezado de cada página) ── */
+.seccion-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.seccion-header h2 { font-size: 20px; font-weight: 800; color: #1e3a6e; display: flex; align-items: center; gap: 8px; }
+.btn-nuevo { background: #16a34a; color: #fff; border: none; border-radius: 8px;
+    padding: 9px 20px; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+/* ── Filtros ── */
+.filtros { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+.filtros input, .filtros select { border: 1.5px solid #cbd5e1; border-radius: 8px;
+    padding: 7px 12px; font-size: 13px; background: #fff; font-family: inherit; }
+.filtros input:focus, .filtros select:focus { outline: none; border-color: #2563eb; }
+.btn-filtrar { background: #2563eb; color: #fff; border: none; border-radius: 8px;
+    padding: 7px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+/* ── Tabla ── */
+.tabla-wrapper { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px #0001; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead tr { background: #2563eb; color: #fff; }
+thead th { padding: 11px 14px; text-align: left; font-weight: 600; font-size: 12px; white-space: nowrap; }
+tbody tr:nth-child(even) { background: #f0f5ff; }
+tbody tr:hover { background: #dbeafe; }
+tbody td { padding: 10px 14px; border-bottom: 1px solid #e5eaf5; vertical-align: middle; }
+.num { color: #64748b; font-weight: 600; }
+
+/* ── Badges ── */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.badge-PRESENTE, .badge-APROBADO, .badge-ACTIVO { background: #dcfce7; color: #15803d; }
+.badge-TARDANZA, .badge-PENDIENTE { background: #fef9c3; color: #92400e; }
+.badge-FALTA, .badge-RECHAZADO, .badge-INACTIVO { background: #fee2e2; color: #991b1b; }
+.badge-VACACIONES { background: #dbeafe; color: #1d4ed8; }
+.badge-MEDICO { background: #f3e8ff; color: #6b21a8; }
+.badge-PERSONAL { background: #fce7f3; color: #9d174d; }
+.badge-OTRO { background: #f1f5f9; color: #475569; }
+
+/* ── Botones de acción (tablas) ── */
+.btn-editar { background: #f97316; color: #fff; border: none; border-radius: 6px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; margin-right: 3px; }
+.btn-eliminar { background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; margin-right: 3px; }
+.btn-aprobar { background: #16a34a; color: #fff; border: none; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; margin-right: 3px; }
+.btn-rechazar { background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; margin-right: 3px; }
+
+/* ── Formulario ── */
+.form-card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px #0001; padding: 28px; max-width: 700px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1/-1; }
+.form-group label { font-size: 13px; font-weight: 600; color: #374151; }
+.form-group input, .form-group select, .form-group textarea {
+    padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; transition: border .2s; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #2563eb; }
+.form-group textarea { resize: vertical; min-height: 80px; }
+.form-actions { display: flex; gap: 12px; margin-top: 24px; }
+.btn-guardar { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 10px 24px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.btn-cancelar { background: #e5e7eb; color: #374151; border: none; border-radius: 8px; padding: 10px 24px; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+/* ── Alertas ── */
+.alerta-ok { background: #dcfce7; color: #15803d; border: 1px solid #86efac; border-radius: 8px; padding: 10px 16px; font-size: 13px; margin-bottom: 16px; font-weight: 600; }
+.alerta-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }

@@ -1,0 +1,25 @@
+<div class="login-body">
+  <div class="login-card">
+    <div class="login-logo">
+      <div style="font-size:40px;">&#128197;</div>
+      <h1>Control de Asistencia</h1>
+      <p>Inicia sesión para continuar</p>
+    </div>
+
+    <form (ngSubmit)="ingresar()">
+      @if (error()) {
+        <div class="alerta-error">{{ error() }}</div>
+      }
+
+      <label>Usuario</label>
+      <input type="text" name="usuario" [(ngModel)]="usuario" placeholder="ej. admin" required />
+
+      <label>Contraseña</label>
+      <input type="password" name="password" [(ngModel)]="password" placeholder="••••••••" required />
+
+      <button type="submit" class="btn-login" [disabled]="cargando()">
+        {{ cargando() ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+/* Estilos propios de la pantalla de Login */
+.login-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #1a3a6b;
+}
+.login-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 48px 40px;
+  width: 400px;
+  box-shadow: 0 8px 40px #0003;
+}
+.login-logo { text-align: center; margin-bottom: 28px; }
+.login-logo h1 { font-size: 22px; color: #1a3a6b; font-weight: 800; margin-top: 8px; }
+.login-logo p { color: #64748b; font-size: 14px; margin-top: 4px; }
+.login-card label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+.login-card input[type=text], .login-card input[type=password] {
+  width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+  font-size: 14px; margin-bottom: 18px; transition: border .2s;
+}
+.login-card input:focus { outline: none; border-color: #2563eb; }
+.btn-login {
+  width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none;
+  border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .2s;
+}
+.btn-login:hover { background: #1d4ed8; }
+.btn-login:disabled { background: #94a3b8; cursor: not-allowed; }

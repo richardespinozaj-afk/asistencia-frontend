@@ -1,0 +1,43 @@
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <span>&#128197;</span>
+    <div><div class="titulo">Control de</div><div class="subtitulo">Asistencia</div></div>
+  </div>
+  <nav>
+    <a class="activo">
+      <span class="ico">&#128202;</span>
+      {{ esEmpleado() ? 'Mi Panel' : 'Dashboard' }}
+    </a>
+
+    @if (esAdmin()) {
+      <a><span class="ico">&#128101;</span> Empleados</a>
+    }
+
+    @if (esAdmin() || esSupervisor()) {
+      <a><span class="ico">&#128203;</span> Asistencia</a>
+    }
+    @if (esEmpleado()) {
+      <a><span class="ico">&#128203;</span> Mi Asistencia</a>
+    }
+
+    @if (esAdmin()) {
+      <a><span class="ico">&#127970;</span> Departamentos</a>
+      <a><span class="ico">&#128336;</span> Horarios</a>
+    }
+
+    <a><span class="ico">&#128221;</span> {{ esEmpleado() ? 'Mis Permisos' : 'Permisos' }}</a>
+    <a><span class="ico">&#128206;</span> {{ esEmpleado() ? 'Mis Justificaciones' : 'Justificaciones' }}</a>
+
+    @if (esAdmin()) {
+      <a><span class="ico">&#128273;</span> Roles</a>
+    }
+  </nav>
+  <div class="sidebar-user">
+    <div class="sidebar-avatar">{{ inicial() }}</div>
+    <div>
+      <div class="nombre">{{ usuario()?.nombreCompleto }}</div>
+      <div class="rol">{{ usuario()?.rol }}</div>
+    </div>
+    <a (click)="salir()" title="Cerrar sesion">&#9167;</a>
+  </div>
+</aside>
