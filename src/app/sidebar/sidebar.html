@@ -4,7 +4,7 @@
     <div><div class="titulo">Control de</div><div class="subtitulo">Asistencia</div></div>
   </div>
   <nav>
-    <a class="activo">
+    <a routerLink="/dashboard" routerLinkActive="activo">
       <span class="ico">&#128202;</span>
       {{ esEmpleado() ? 'Mi Panel' : 'Dashboard' }}
     </a>
@@ -21,7 +21,7 @@
     }
 
     @if (esAdmin()) {
-      <a><span class="ico">&#127970;</span> Departamentos</a>
+      <a routerLink="/departamentos" routerLinkActive="activo"><span class="ico">&#127970;</span> Departamentos</a>
       <a><span class="ico">&#128336;</span> Horarios</a>
     }
 

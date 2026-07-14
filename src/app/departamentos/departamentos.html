@@ -1,0 +1,73 @@
+<div class="contenedor">
+  <app-sidebar />
+
+  <div class="main">
+    <div class="topbar">
+      <div class="breadcrumb">Inicio &rsaquo; <span>Departamentos</span></div>
+      <div class="topbar-right">
+        <span style="font-size:13px;color:#64748b;">&#128100; {{ usuario()?.nombreCompleto }}</span>
+        <a (click)="salir()">Salir</a>
+      </div>
+    </div>
+
+    <div class="contenido">
+      <div class="seccion-header"><h2>Departamentos</h2></div>
+
+      @if (mensaje()) { <div class="alerta-ok">&#10003; {{ mensaje() }}</div> }
+      @if (error()) { <div class="alerta-error">{{ error() }}</div> }
+
+      <!-- Formulario de crear / editar -->
+      <div class="form-card" style="margin-bottom:24px;">
+        <h3 style="margin-bottom:16px;color:#1e3a6e;">{{ editando() ? 'Editar departamento' : 'Nuevo departamento' }}</h3>
+        <form (ngSubmit)="guardar()">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nombre *</label>
+              <input type="text" name="nombre" [(ngModel)]="form.nombre" required maxlength="60" />
+            </div>
+            <div class="form-group">
+              <label>Responsable</label>
+              <input type="text" name="responsable" [(ngModel)]="form.responsable" maxlength="100" />
+            </div>
+            <div class="form-group full">
+              <label>Descripción</label>
+              <input type="text" name="descripcion" [(ngModel)]="form.descripcion" maxlength="150" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-guardar">{{ editando() ? 'Actualizar' : 'Guardar' }}</button>
+            @if (editando()) {
+              <button type="button" class="btn-cancelar" (click)="limpiar()">Cancelar</button>
+            }
+          </div>
+        </form>
+      </div>
+
+      <!-- Tabla de departamentos -->
+      <div class="tabla-wrapper">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Nombre</th><th>Descripción</th><th>Responsable</th><th>Acciones</th></tr>
+          </thead>
+          <tbody>
+            @for (d of lista(); track d.idDepartamento) {
+              <tr>
+                <td class="num">{{ d.idDepartamento }}</td>
+                <td><strong>{{ d.nombre }}</strong></td>
+                <td>{{ d.descripcion }}</td>
+                <td>{{ d.responsable }}</td>
+                <td>
+                  <button class="btn-editar" (click)="editar(d)">Editar</button>
+                  <button class="btn-eliminar" (click)="eliminar(d)">Eliminar</button>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:20px;">Sin departamentos.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
